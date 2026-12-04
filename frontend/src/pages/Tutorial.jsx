@@ -55,12 +55,12 @@ const TECH = [
   ['clock-rotate-left', t("정각 수집과 중복 방지"), t("외부 cron이 GitHub Actions를 0 · 6 · 12 · 18시에 실행하고, 같은 6시간 구간에 이미 수집했으면 건너뜁니다. 상위 상품은 매회, 나머지는 돌아가며 수집합니다.")],
   ['brain', t("규칙 + 머신러닝 판정"), t("과거 가격 위치와 '7일 안에 5% 이상 하락' 예측 모델(scikit-learn)을 합쳐 0~100점 적기 점수를 만듭니다. 모델 버전과 성능은 관리자 화면에서 추적합니다.")],
   ['comments', t("AI는 설명만"), t("Gemini는 서버가 계산한 가격 · 점수를 근거로 설명만 합니다. 응답은 검증 후 캐시해 같은 질문에 다시 호출하지 않습니다.")],
-  ['rocket', t("세 곳 자동 배포"), t("main에 push하면 CI(테스트 · Docker 빌드)를 통과한 뒤 Render와 AWS EC2에 자동 배포되고, Netlify는 데모 모드로 배포됩니다.")],
-  ['layer-group', t("하나의 데이터"), t("로컬 · Render · EC2가 같은 TiDB를 씁니다. 상품 이미지는 파일이 아닌 원본 주소만 저장하고, 원본이 깨지면 카테고리 아이콘으로 바꿔 보여 줍니다.")],
+  ['rocket', t("두 곳 자동 배포"), t("main에 push하면 CI(테스트 · Docker 빌드)를 통과한 뒤 Render(화면 · API)에 자동 배포되고, Netlify는 데모 모드로 배포됩니다.")],
+  ['layer-group', t("하나의 데이터"), t("로컬과 Render가 같은 TiDB를 씁니다. 상품 이미지는 파일이 아닌 원본 주소만 저장하고, 원본이 깨지면 카테고리 아이콘으로 바꿔 보여 줍니다.")],
 ];
 
 const FAQS = [
-  [t("가격은 실제 가격인가요?"), t("Render · EC2 운영 화면은 다나와 · 에누리 · 공식몰에서 실제로 수집한 가격입니다. 화면 상단에 '체험 공간' 띠가 보이면 데모 모드로, 상품과 가격이 모두 데모 데이터입니다.")],
+  [t("가격은 실제 가격인가요?"), t("Render 운영 화면은 다나와 · 에누리 · 공식몰에서 실제로 수집한 가격입니다. 화면 상단에 '체험 공간' 띠가 보이면 데모 모드로, 상품과 가격이 모두 데모 데이터입니다.")],
   [t("왜 '분석 준비 중'으로 나오나요?"), t("적기 판정에는 최소 30일의 가격 이력이 필요합니다. 새로 추가된 상품은 이력이 쌓일 때까지 판단을 보류합니다.")],
   [t("결제도 TimePick에서 하나요?"), t("아니요. TimePick은 가격 비교와 구매 타이밍 분석만 제공합니다. 판매처 버튼을 누르면 해당 쇼핑몰로 이동하고, 결제 · 배송은 판매처에서 처리합니다.")],
   [t("공식몰 가격이 더 비싼 이유는?"), t("공식몰 가격은 카드 · 쿠폰 할인 전 판매가(공식몰 정가)입니다. 참고용으로 함께 보여 주며, 혜택가는 공식몰에서 직접 확인해 주세요.")],
@@ -145,7 +145,7 @@ export default function Tutorial() {
         <h3 className="mt-4 text-slate-900">{title}</h3><p className="mt-2 text-sm leading-7 text-slate-600">{body}</p></div>)}</div>
       <div className="card mt-6 flex flex-col items-center gap-4 p-6 text-center sm:flex-row sm:text-left">
         <span className="keep-dark flex size-12 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-xl text-white"><i className="fa-brands fa-github" aria-hidden="true" /></span>
-        <div className="flex-1"><h3 className="text-slate-900">{t("전체 소스 코드와 배포 기록이 공개되어 있습니다")}</h3><p className="mt-1 text-sm text-slate-600">{t("README와 docs/md에 수집 원칙, CI/CD, Render · EC2 · Netlify 배포 절차와 문제 해결 기록을 정리했습니다.")}</p></div>
+        <div className="flex-1"><h3 className="text-slate-900">{t("전체 소스 코드와 배포 기록이 공개되어 있습니다")}</h3><p className="mt-1 text-sm text-slate-600">{t("README와 docs/md에 수집 원칙, CI/CD, Render · Netlify 배포 절차와 문제 해결 기록을 정리했습니다.")}</p></div>
         <a href="https://github.com/fsclass-n/timepick" target="_blank" rel="noreferrer" className="btn-primary shrink-0">{t("GitHub 저장소")}<Icon name="arrow-right" /></a>
       </div>
     </section>

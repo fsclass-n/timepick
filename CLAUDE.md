@@ -9,7 +9,7 @@ RPA가 실제 제품(`rpa/catalog.json`)의 다나와·에누리 가격을 하�
 Final-Project 3조 팀 저장소이며 `main`에 push하면 **실제 운영 환경(Netlify · Render · AWS EC2)에 자동 배포**된다.
 
 운영 구성: **Netlify = 프런트엔드 데모 모드(API 연결 없음)**, **Render = Static Site(`timepick`) + API Web Service(`timepick`, 기존 주소) 분리**,
-**EC2 = nginx 같은 도메인 풀스택**(Render와 EC2는 서로 호출하지 않음),
+**EC2 = 사용 안 함**(2026-12 결정: EC2·GCP VM은 datapick 전용. `deploy.yml`의 EC2 단계는 저장소 Variable `EC2_ENABLED=true`일 때만 실행, `docker-compose.yml`·`deploy/`는 참고용으로 남김),
 **DB = TiDB 하나를 로컬·Render·EC2가 공유**(MySQL 8은 CI 호환성 테스트 전용), **설정 = `.env` 하나**(로컬 작성 → EC2 `scp` → Render "Add from .env").
 Render 배포는 Auto-Deploy "After CI Checks Pass", EC2 배포는 `deploy.yml`. 실제 가격 수집은 GitHub Actions(`collect-render.yml`) 한 곳에서만 하고, EC2 rpa 컨테이너는 `COLLECT_ENABLED=false`로 재학습·리포트만 한다.
 
@@ -123,3 +123,4 @@ CHANGED_FILES="backend/app/main.py" EVENT=push bash .github/scripts/detect-chang
 ## 8. 실수 기록 (같은 실수를 반복하지 않도록 계속 추가)
 
 - (예시) 날짜 — 무엇을 잘못했고 → 앞으로 어떻게 한다
+- 2026-12-04 — TimePick은 EC2를 쓰지 않는데 deploy.yml이 EC2 배포를 계속 시도해 실패 → EC2 단계는 `vars.EC2_ENABLED == 'true'`일 때만 실행. 배포 대상은 Netlify(데모)·Render 두 곳

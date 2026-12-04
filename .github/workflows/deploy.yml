@@ -103,8 +103,9 @@ jobs:
     name: AWS EC2 (docker compose)
     # API(Render)를 먼저 배포한 뒤 RPA를 배포한다 (Render 배포가 없거나 건너뛴 경우에도 진행)
     needs: [ci, changes, render]
+    # 2026-12: TimePick은 EC2를 쓰지 않는다(EC2·GCP VM은 datapick 전용). 다시 쓰려면 저장소 Variable EC2_ENABLED=true
     if: >-
-      !cancelled() && needs.ci.result == 'success' && needs.changes.outputs.ec2 == 'true' &&
+      !cancelled() && vars.EC2_ENABLED == 'true' && needs.ci.result == 'success' && needs.changes.outputs.ec2 == 'true' &&
       (needs.render.result == 'success' || needs.render.result == 'skipped')
     runs-on: ubuntu-24.04
     env:
