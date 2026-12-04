@@ -193,11 +193,27 @@ class PlatformUI(unittest.TestCase):
         p.get_by_role("button", name="검색 조건 초기화").click()
         expect(p.get_by_role("heading", name="무선 이어폰 X2", exact=True)).to_be_visible()
 
+    def test_tutorial_guide_page(self):
+        """활용 가이드: 헤더 메뉴로 이동, 단계 캡처 이미지가 실제로 로드되고 FAQ가 펼쳐진다"""
+        p = self.page
+        p.get_by_role("navigation", name="주 메뉴").get_by_role("link", name="활용 가이드").click()
+        expect(p.get_by_role("heading", name="처음이어도, 3분이면 충분합니다")).to_be_visible()
+        imgs = p.locator("#quickstart img")
+        expect(imgs).to_have_count(5)
+        for i in range(5):
+            imgs.nth(i).scroll_into_view_if_needed()
+            p.wait_for_function("img => img.complete && img.naturalWidth > 0", arg=imgs.nth(i).element_handle())
+        first = p.get_by_role("button", name="가격은 실제 가격인가요?")
+        expect(first).to_have_attribute("aria-expanded", "true")
+        p.get_by_role("button", name="결제도 TimePick에서 하나요?").click()
+        expect(p.get_by_text("판매처 버튼을 누르면 해당 쇼핑몰로 이동")).to_be_visible()
+        expect(first).to_have_attribute("aria-expanded", "false")
+
     def test_all_customer_routes_at_three_widths(self):
         p = self.page
         for width in (375, 768, 1440):
             p.set_viewport_size({"width": width, "height": 950})
-            for route in ("/", "/search", "/product/1", "/watchlist", "/alerts", "/login", "/signup", "/chat/1", "/privacy", "/missing"):
+            for route in ("/", "/search", "/product/1", "/watchlist", "/alerts", "/login", "/signup", "/chat/1", "/privacy", "/tutorial", "/missing"):
                 with self.subTest(width=width, route=route):
                     p.goto(BASE + route)
                     expect(p.locator("main h1, main h3").first).to_be_visible()

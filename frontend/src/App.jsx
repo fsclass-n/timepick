@@ -10,6 +10,7 @@ import { applyTheme, currentTheme } from './lib/theme.js';
 const Admin = lazy(() => import('./pages/Admin.jsx'));
 const AdminAI = lazy(() => import('./pages/AdminAI.jsx'));
 const AdminUsers = lazy(() => import('./pages/AdminUsers.jsx'));
+const Tutorial = lazy(() => import('./pages/Tutorial.jsx'));
 const UIContext = createContext(null);
 const CATEGORIES = [
   { name: '디지털', icon: 'headphones', caption: t("이어폰 · 헤드폰"), photo: 'photo-1505740420928-5e560c06d30e' },
@@ -135,7 +136,7 @@ function Header() {
   const [open, setOpen] = useState(false); const location = useLocation();
   const alerts = useApi(user ? '/alerts' : null, revision);
   useEffect(() => setOpen(false), [location.pathname, location.search]);
-  const navItems = [['/', t("발견"), 'compass'], ['/search', t("가격 비교"), 'chart-simple'], ['/watchlist', t("관심 상품"), 'heart'], ['/alerts', t("가격 알림"), 'bell']];
+  const navItems = [['/', t("발견"), 'compass'], ['/search', t("가격 비교"), 'chart-simple'], ['/watchlist', t("관심 상품"), 'heart'], ['/alerts', t("가격 알림"), 'bell'], ['/tutorial', t("활용 가이드"), 'graduation-cap']];
   const links = (mobile) => navItems.map(([to, text, icon]) => <NavLink end={to === '/'} to={to} key={to}
     className={({ isActive }) => `${mobile ? 'flex rounded-xl px-4 py-3' : 'inline-flex border-b-2 py-4'} items-center gap-2 text-sm ${isActive ? 'border-brand-600 text-brand-700' : 'border-transparent text-slate-500 hover:text-slate-900'}`}>
     <Icon name={icon} />{text}{to === '/alerts' && alerts.data?.unread > 0 && <span className="rounded-full bg-rose-50 px-1.5 text-xs text-rose-700">{alerts.data.unread}</span>}</NavLink>);
@@ -162,7 +163,7 @@ function Footer() {
       <div><Brand light /><p className="mt-5 max-w-xs text-sm leading-7">{t("좋은 가격에, 좋은 타이밍에.")}<br />{t("데이터로 더 여유로운 쇼핑을 만듭니다.")}</p>
         <a href="https://github.com/fsclass-n/timepick" target="_blank" rel="noreferrer" className="mt-4 inline-flex size-11 items-center justify-center rounded-full border border-slate-700 hover:bg-slate-800" aria-label="TimePick GitHub"><i className="fa-brands fa-github" aria-hidden="true" /></a></div>
       <div><h2 className="mb-4 text-sm text-white">{t("가격 탐색")}</h2><ul className="space-y-3 text-sm"><li><Link to="/search">{t("모든 상품 비교")}</Link></li><li><Link to="/?view=drops#discover">{t("최근 가격 하락")}</Link></li><li><Link to="/watchlist">{t("내 관심 상품")}</Link></li><li><Link to="/alerts">{t("목표가 알림")}</Link></li></ul></div>
-      <div><h2 className="mb-4 text-sm text-white">{t("이용 안내")}</h2><ul className="space-y-3 text-sm"><li><Link to="/guide">{t("구매 타이밍 이해하기")}</Link></li><li><Link to="/privacy">{t("개인정보 처리 안내")}</Link></li><li><Link to="/terms">{t("서비스 이용 안내")}</Link></li><li><a href="https://github.com/fsclass-n/timepick/issues" target="_blank" rel="noreferrer">{t("문제 제보")}</a></li></ul></div>
+      <div><h2 className="mb-4 text-sm text-white">{t("이용 안내")}</h2><ul className="space-y-3 text-sm"><li><Link to="/tutorial">{t("활용 가이드")}</Link></li><li><Link to="/guide">{t("구매 타이밍 이해하기")}</Link></li><li><Link to="/privacy">{t("개인정보 처리 안내")}</Link></li><li><Link to="/terms">{t("서비스 이용 안내")}</Link></li><li><a href="https://github.com/fsclass-n/timepick/issues" target="_blank" rel="noreferrer">{t("문제 제보")}</a></li></ul></div>
       <div><h2 className="mb-4 text-sm text-white">{t("데이터 기준")}</h2><p className="text-xs leading-6">{t("다나와·에누리 상품 페이지에서 하루 4회(0·6·12·18시) 수집합니다. 판매처 최저가를 비교하며, 최종 결제 금액은 판매처에서 확인해 주세요.")}</p><p className="mt-3 text-xs leading-6 text-slate-400">{t("상품 이미지는 제조사 공식 이미지이며, 찾지 못한 상품은 다나와·에누리 상품 이미지를 출처와 함께 보여 줍니다(데모 모드는 Unsplash 참고 이미지). 구매 적기 예측은 참고 정보이며 미래 가격을 보장하지 않습니다.")}</p></div>
     </div>
     <div className="container-x flex flex-wrap items-center justify-between gap-4 border-t border-slate-700 py-6 text-xs text-slate-400"><span>© {new Date().getFullYear()}{" "}{t("TimePick · Final-Project 3조")}</span><span>{t("박미금 · 김모란 · 이오리 · 홍기흥")}</span>
@@ -676,7 +677,7 @@ function Application() {
         <Route path="/product/:id" element={<Protected><ProductDetail key={location.pathname} /></Protected>} />
         <Route path="/watchlist" element={<Protected><Watchlist /></Protected>} /><Route path="/alerts" element={<Protected><Alerts /></Protected>} />
         <Route path="/chat/:id" element={<Protected><Chat key={location.pathname} /></Protected>} />
-        <Route path="/login" element={<Login />} /><Route path="/signup" element={<Signup />} /><Route path="/oauth/callback" element={<OAuthCallback />} />
+        <Route path="/tutorial" element={<Suspense fallback={<Loading />}><Tutorial /></Suspense>} /><Route path="/login" element={<Login />} /><Route path="/signup" element={<Signup />} /><Route path="/oauth/callback" element={<OAuthCallback />} />
         <Route path="/admin" element={<Protected admin><AdminLayout /></Protected>}>
           <Route index element={<Admin />} /><Route path="ai" element={<AdminAI />} /><Route path="users" element={<AdminUsers />} />
         </Route>
